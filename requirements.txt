@@ -1,0 +1,7 @@
+fastmcp
+azure-search-documents == 11.4.0
+python-dotenv == 1.0.0
+pytest == 8.3.3
+pytest-mock == 3.14.0
+azure-search-documents
+azure-cosmos
