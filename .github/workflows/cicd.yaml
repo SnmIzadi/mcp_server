@@ -5,9 +5,9 @@ env:
   REGISTRY_USERNAME: "ydlacr"  
   IMAGE_NAME: "vreugdenhil-mcp-server"  
   RESOURCE_GROUP: "Application_RG"  
-  ENVIROMENT:  ${{ secrets.DEV_ENV }} 
+  ENVIRONMENT: ${{ secrets.DEV_ENV }} 
   NAME: "vreugdenhil-mcp"
-  SUB: ${{secrets.DEV_SUBSCRIPTION }}
+  SUB: ${{ secrets.DEV_SUBSCRIPTION }}
   
 on:  
   push:  
@@ -16,7 +16,9 @@ on:
   
 jobs:  
   build-and-deploy:  
-    runs-on: ubuntu-latest  
+    runs-on: ubuntu-latest
+    needs: test
+    if: github.event_name == 'push' && (github.ref == 'refs/heads/develop' || github.ref == 'refs/heads/main')
   
     steps:  
       - name: 'Checkout GitHub Action'  
@@ -61,4 +63,4 @@ jobs:
       - name: Deploy Container App
         if: steps.check-app.outcome == 'failure'   
         run: |  
-          az containerapp create --name ${{ env.NAME }} --resource-group ${{ env.RESOURCE_GROUP }} --allow-insecure false --image ${{ env.REGISTRY_SERVER }}/${{ env.IMAGE_NAME }}:${{ github.sha }} --ingress external --target-port 80 --cpu 0.5 --memory 1.0Gi --environment ${{ env.ENVIROMENT}} --registry-server ${{ env.REGISTRY_SERVER }} --registry-username ${{ env.REGISTRY_USERNAME }} --registry-password ${{ env.REGISTRYPW }} --subscription ${{ env.SUB }}
+          az containerapp create --name ${{ env.NAME }} --resource-group ${{ env.RESOURCE_GROUP }} --allow-insecure false --image ${{ env.REGISTRY_SERVER }}/${{ env.IMAGE_NAME }}:${{ github.sha }} --ingress external --target-port 80 --cpu 0.5 --memory 1.0Gi --environment ${{ env.ENVIRONMENT }} --registry-server ${{ env.REGISTRY_SERVER }} --registry-username ${{ env.REGISTRY_USERNAME }} --registry-password ${{ env.REGISTRYPW }} --subscription ${{ env.SUB }}

@@ -1,1 +1,33 @@
-myenv
+# Virtual environment
+myenv/
+venv/
+env/
+
+# Environment files with secrets
+.env.secrets
+.env.local
+.env.*.local
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Docker
+.dockerignore
